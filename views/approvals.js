@@ -43,7 +43,7 @@ export async function bindApprovals(root,{notify,api}){
       button.disabled=true;try{await api(`/api/v1/approvals/${button.closest('[data-approval-id]').dataset.approvalId}/decision`,{method:'POST',body:JSON.stringify({decision:'rejected',comment})});notify('Changes requested and recorded in the audit log.');await load()}catch(error){notify(error.message);button.disabled=false}
     }));
   };
-  switchButton?.addEventListener('click',async()=>{await fetch('/api/v1/auth/demo-login',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({email:'daniel@cleartrack.demo'})});localStorage.setItem('cleartrack.demoEmail','daniel@cleartrack.demo');notify('Signed in as Daniel Kim.');load()});
+  switchButton?.addEventListener('click',async()=>{switchButton.disabled=true;try{const response=await fetch('/api/v1/auth/demo-login',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({email:'daniel@cleartrack.demo'})});if(!response.ok)throw new Error('Could not switch to the reviewer account.');localStorage.setItem('cleartrack.demoEmail','daniel@cleartrack.demo');location.hash='#approvals';location.reload()}catch(error){notify(error.message);switchButton.disabled=false}});
   refreshButton?.addEventListener('click',load);
   await load();
 }
