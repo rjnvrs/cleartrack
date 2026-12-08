@@ -49,3 +49,4 @@ html,body{width:100%;overflow-x:hidden}
 
 
 
+.owner-select-wrap .select-display{position:absolute;z-index:1;left:12px;right:34px;top:50%;transform:translateY(-50%);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ink);font:500 13px 'DM Sans';pointer-events:none;background:#fcfdff}
