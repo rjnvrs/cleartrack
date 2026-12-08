@@ -1,0 +1,421 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 2678 >>
+stream
+BT
+/F1 10 Tf
+48 748 Td
+14 TL
+(ClearTrack System Explanation) Tj
+T*
+() Tj
+T*
+(Purpose) Tj
+T*
+() Tj
+T*
+(ClearTrack is a full-stack compliance issue tracker. The browser UI is a single-page) Tj
+T*
+(application. server.mjs serves the frontend and exposes the authenticated API, persistence,) Tj
+T*
+(evidence handling, remediation playbook, approvals, audit log, and MCP-compatible JSON-RPC) Tj
+T*
+(endpoint.) Tj
+T*
+() Tj
+T*
+(1. Startup and application shell) Tj
+T*
+() Tj
+T*
+(Run npm run dev. This starts node server.mjs, normally on port 4173. The server serves) Tj
+T*
+(index.html, styles.css, app.js, and the view modules.) Tj
+T*
+() Tj
+T*
+(index.html supplies the shell: sidebar navigation, workspace container, user account area, and) Tj
+T*
+(toast area. app.js loads the current demo session, maps hash URLs to views, binds navigation,) Tj
+T*
+(provides the shared API client, opens modals, and displays notifications.) Tj
+T*
+() Tj
+T*
+(Routes are #dashboard, #issues, #approvals, #audit, #settings, and #issues/<issueKey>. Each) Tj
+T*
+(view has a render function that returns HTML and a bind function that attaches event handlers) Tj
+T*
+(and calls the API.) Tj
+T*
+() Tj
+T*
+(The shared API client sends credentials, handles JSON errors, detects an offline server, and) Tj
+T*
+(re-authenticates the default demo account after an expired session.) Tj
+T*
+() Tj
+T*
+(2. Dashboard) Tj
+T*
+() Tj
+T*
+(views/dashboard.js renders the compliance overview. It shows open, overdue, completed, and) Tj
+T*
+(awaiting-review counts; the workflow strip; attention table; AI plan count; recent activity;) Tj
+T*
+(workload by severity; the current user's queue; and a review queue preview.) Tj
+T*
+() Tj
+T*
+(It calls GET /api/v1/dashboard, GET /api/v1/issues, GET /api/v1/me, and GET /api/v1/approvals.) Tj
+T*
+(Search and severity/owner filters update the attention table. Queue and issue rows open the) Tj
+T*
+(relevant issue detail page. The server calculates the live counts and the browser fills the) Tj
+T*
+(cards.) Tj
+T*
+() Tj
+T*
+(3. Issues) Tj
+T*
+() Tj
+T*
+(views/issues.js renders the full issue list. It supports search, severity, status, owner,) Tj
+T*
+(overdue-only filtering, refresh, evidence counts, due-date warnings, and row navigation.) Tj
+T*
+() Tj
+T*
+(It calls GET /api/v1/issues, GET /api/v1/me, and GET /api/v1/assignees. The Create issue) Tj
+T*
+(control is available only to users with issues:create and directly opens the shared modal in) Tj
+T*
+(app.js.) Tj
+T*
+() Tj
+T*
+(The modal requires a title, owner, and due date. Description, compliance reference, and) Tj
+T*
+(acceptance criteria are optional. Submission calls POST /api/v1/issues, then opens the new) Tj
+T*
+(issue.) Tj
+T*
+() Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 3035 >>
+stream
+BT
+/F1 10 Tf
+48 748 Td
+14 TL
+(4. Issue details) Tj
+T*
+() Tj
+T*
+(views/issue-detail.js loads one issue with GET /api/v1/issues/:issueKey. It displays) Tj
+T*
+(ownership, severity, due date, status, version, description, acceptance criteria, compliance) Tj
+T*
+(reference, evidence, comments, activity, and AI remediation state.) Tj
+T*
+() Tj
+T*
+(Authorized users can edit owner, severity, due date, and compliance reference with PATCH) Tj
+T*
+(/api/v1/issues/:issueKey. The request includes the current version, so stale edits are) Tj
+T*
+(rejected instead of overwriting another user's work.) Tj
+T*
+() Tj
+T*
+(Workflow changes use POST /api/v1/issues/:issueKey/transitions. Direct closure is blocked.) Tj
+T*
+(Closure is performed only by an independent reviewer through the approval workflow.) Tj
+T*
+() Tj
+T*
+(Evidence references use POST /api/v1/issues/:issueKey/evidence-references. Uploaded files use) Tj
+T*
+(POST /api/v1/issues/:issueKey/evidence; files are stored in quarantine, hashed, and scanned) Tj
+T*
+(using POST /api/v1/evidence/:id/scan. Only clean evidence is review-ready. Verified evidence) Tj
+T*
+(can be downloaded through GET /api/v1/evidence/:id/download.) Tj
+T*
+() Tj
+T*
+(Comments use POST /api/v1/issues/:issueKey/comments and appear in the activity feed.) Tj
+T*
+() Tj
+T*
+(5. AI remediation playbook) Tj
+T*
+() Tj
+T*
+(The issue details AI panel calls POST /api/v1/issues/:issueKey/playbook-runs. The) Tj
+T*
+(deterministic playbook records a run containing a summary, missing information, recommended) Tj
+T*
+(steps, risk levels, and proposed actions.) Tj
+T*
+() Tj
+T*
+(Typical steps are confirming scope, collecting owner sign-off, and submitting evidence for) Tj
+T*
+(review. Low-risk actions can be executed by an authorized user through POST) Tj
+T*
+(/api/v1/playbook-actions/:actionId/execute. Approval-required actions remain pending until a) Tj
+T*
+(human reviewer acts.) Tj
+T*
+() Tj
+T*
+(Runs can be inspected with GET /api/v1/playbook-runs/:runId. Actions are allowlisted,) Tj
+T*
+(version-bound, idempotent, and recorded in the audit log. The AI cannot approve or close its) Tj
+T*
+(own actions.) Tj
+T*
+() Tj
+T*
+(6. Approvals page) Tj
+T*
+() Tj
+T*
+(views/approvals.js is the human review screen. It calls GET /api/v1/me to determine whether) Tj
+T*
+(the current user has actions:approve, then loads pending requests using GET /api/v1/approvals.) Tj
+T*
+() Tj
+T*
+(Each request shows the issue, proposed action, requester, issue version, expiry date, and) Tj
+T*
+(evidence readiness. Server text is escaped before insertion into HTML.) Tj
+T*
+() Tj
+T*
+(Reviewers must check Evidence reviewed, Acceptance criteria met, and Independent reviewer) Tj
+T*
+(confirmed. The Approve and close button stays disabled until all three checks are selected.) Tj
+T*
+(This browser guard is backed by equivalent server validation.) Tj
+T*
+() Tj
+T*
+(Approval sends POST /api/v1/approvals/:approvalId/decision with decision approved and the) Tj
+T*
+(checklist. The server validates permission, pending state, issue version, evidence readiness,) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 2807 >>
+stream
+BT
+/F1 10 Tf
+48 748 Td
+14 TL
+(and all checks, then closes the issue and adds an audit event.) Tj
+T*
+() Tj
+T*
+(Request changes prompts for a required explanation and sends the same endpoint with decision) Tj
+T*
+(rejected. The server returns the issue to In progress, records the reviewer comment, and adds) Tj
+T*
+(an audit event.) Tj
+T*
+() Tj
+T*
+(Issue owners see their submitted requests; reviewers and administrators see the independent) Tj
+T*
+(review queue. Viewers are denied approval access. The Switch to Daniel Kim button) Tj
+T*
+(re-authenticates the reviewer demo account and reloads permissions.) Tj
+T*
+() Tj
+T*
+(7. Audit log) Tj
+T*
+() Tj
+T*
+(views/audit.js calls GET /api/v1/audit. It displays event type, issue, actor, timestamp, and) Tj
+T*
+(details. Search and event-type filters are available. Export creates cleartrack-audit.csv in) Tj
+T*
+(the browser.) Tj
+T*
+() Tj
+T*
+(Events are recorded for issue creation and updates, status transitions, evidence, comments,) Tj
+T*
+(playbook runs, action execution, approval requests, and approval decisions.) Tj
+T*
+() Tj
+T*
+(8. Settings) Tj
+T*
+() Tj
+T*
+(views/settings.js displays the current demo account, role, permissions, timezone,) Tj
+T*
+(notifications, approval expiry, connection state, and security guidance.) Tj
+T*
+() Tj
+T*
+(It calls GET /api/v1/me and GET /api/v1/settings. Administrators save workspace preferences) Tj
+T*
+(through PATCH /api/v1/settings. Switching accounts calls POST /api/v1/auth/demo-login and) Tj
+T*
+(reloads the application so the controls match the selected role.) Tj
+T*
+() Tj
+T*
+(9. Backend authentication and permissions) Tj
+T*
+() Tj
+T*
+(server.mjs creates an HTTP-only ct_session cookie after demo login. Every protected route) Tj
+T*
+(resolves the session to a user and checks permissions server-side. Roles include viewer, issue) Tj
+T*
+(owner, compliance reviewer, and administrator.) Tj
+T*
+() Tj
+T*
+(Frontend hiding is only a usability feature. The backend is the security boundary and rejects) Tj
+T*
+(unauthorized requests with HTTP 403. The API also applies issue ownership checks, version) Tj
+T*
+(checks, evidence readiness checks, approval checks, and transition rules.) Tj
+T*
+() Tj
+T*
+(10. Persistence and evidence storage) Tj
+T*
+() Tj
+T*
+(The server stores issues, evidence, comments, playbook runs, playbook actions, approvals,) Tj
+T*
+(audit events, settings, and sessions. It uses SQLite when available and falls back to) Tj
+T*
+(data/cleartrack-state.json. Uploaded bytes are stored below data/evidence, with quarantine and) Tj
+T*
+(scan status tracked in the state.) Tj
+T*
+() Tj
+T*
+(11. MCP integration) Tj
+T*
+() Tj
+T*
+(The authenticated /mcp endpoint supports JSON-RPC initialize, tools/list, and tools/call.) Tj
+T*
+(Available tools include list_issues, get_issue, list_issue_evidence, get_issue_audit,) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 1559 >>
+stream
+BT
+/F1 10 Tf
+48 748 Td
+14 TL
+(analyze_issue, add_issue_comment, add_evidence_reference, and request_action_approval.) Tj
+T*
+() Tj
+T*
+(MCP calls use the same session and permissions as the UI. An AI agent can inspect issues,) Tj
+T*
+(analyze them, add comments or evidence references, and request human approval. It cannot) Tj
+T*
+(bypass the approval boundary.) Tj
+T*
+() Tj
+T*
+(12. End-to-end workflow) Tj
+T*
+() Tj
+T*
+(Create issue -> assign owner -> remediate -> attach evidence -> scan evidence -> run playbook) Tj
+T*
+(-> request approval -> independent reviewer verifies evidence -> approve or request changes ->) Tj
+T*
+(close issue -> write audit trail.) Tj
+T*
+() Tj
+T*
+(For Access review evidence missing, Maria adds the access review PDF, the file is scanned, the) Tj
+T*
+(playbook recommends owner sign-off, Maria requests review, Daniel verifies the evidence and) Tj
+T*
+(acceptance criteria, and Daniel approves closure. Each step is visible in the issue activity) Tj
+T*
+(and audit log.) Tj
+T*
+() Tj
+T*
+(13. Demo limitations and production replacements) Tj
+T*
+() Tj
+T*
+(The assignment implementation uses demo email login, local SQLite/JSON persistence, local) Tj
+T*
+(evidence storage, a demo scanner, and a deterministic playbook. Production deployment should) Tj
+T*
+(replace these with durable identity/SSO, PostgreSQL, private object storage, a real malware) Tj
+T*
+(scanner, a real model provider, CSRF protection, rate limiting, and organization-level tenancy) Tj
+T*
+(while retaining the existing domain rules and approval safeguards.) Tj
+T*
+() Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 10 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000134 00000 n 
+0000000204 00000 n 
+0000002934 00000 n 
+0000003060 00000 n 
+0000006147 00000 n 
+0000006273 00000 n 
+0000009132 00000 n 
+0000009258 00000 n 
+0000010870 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R >>
+startxref
+10998
+%%EOF
