@@ -29,6 +29,7 @@
 
 .review-controls{display:grid;gap:12px;min-width:250px}.review-checks{display:grid;gap:7px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fbfcff}.review-checks label{font-size:10px;color:#34425d}.review-checks input{accent-color:var(--green);margin-right:6px}.review-controls .approval-actions{padding:0}.approve:disabled{opacity:.45;cursor:not-allowed}.approval-row{align-items:start}@media(max-width:760px){.review-controls{min-width:0;margin-top:14px}.approval-row .approval-actions{display:flex}}
 .workspace-actions{display:flex;align-items:center;gap:10px}
+.modal-card select[name="ownerId"]{color:var(--ink);text-overflow:ellipsis;white-space:nowrap}
 
 .hidden{display:none!important}
 .evidence-row-actions{margin-left:auto;display:flex!important;align-items:center;gap:8px}
